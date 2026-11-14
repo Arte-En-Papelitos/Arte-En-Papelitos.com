@@ -1,53 +1,30 @@
 
+
 // Página de Arte En Papelitos
 console.log("¡Bienvenidos a Arte En Papelitos!");
 
+// AMPLIAR FOTOGRAFIAS
+const visor = document.getElementById("visor");
+const imagenGrande = document.getElementById("imagenGrande");
 
-const filtros = document.querySelectorAll(".filtro");
-const productos = document.querySelectorAll(".producto");
+if (visor && imagenGrande) {
 
-filtros.forEach(filtro => {
-    filtro.addEventListener("click", () => {
+    document.querySelectorAll(".producto img").forEach(imagen => {
 
-        filtros.forEach(btn => btn.classList.remove("activo"));
-        filtro.classList.add("activo");
+        imagen.style.cursor = "pointer";
 
-        const categoria = filtro.dataset.categoria;
-
-        productos.forEach(producto => {
-            if (
-                categoria === "todos" ||
-                producto.dataset.categoria === categoria
-            ) {
-                producto.style.display = "block";
-            } else {
-                producto.style.display = "none";
-            }
+        imagen.addEventListener("click", () => {
+            imagenGrande.src = imagen.src;
+            imagenGrande.alt = imagen.alt;
+            visor.style.display = "flex";
         });
-    });
-});
 
-
-const visor = document.getElementById("visor-imagen");
-const imagenAmpliada = document.getElementById("imagen-ampliada");
-const cerrarVisor = document.querySelector(".cerrar-visor");
-
-document.querySelectorAll(".producto img").forEach(imagen => {
-
-    imagen.addEventListener("click", () => {
-        imagenAmpliada.src = imagen.src;
-        imagenAmpliada.alt = imagen.alt;
-        visor.classList.add("visible");
     });
 
-});
-
-cerrarVisor.addEventListener("click", () => {
-    visor.classList.remove("visible");
-});
-
-visor.addEventListener("click", (evento) => {
-    if (evento.target === visor) {
-        visor.classList.remove("visible");
+    function cerrarImagen() {
+        visor.style.display = "none";
+        imagenGrande.src = "";
     }
-});
+
+    visor.addEventListener("click", cerrarImagen);
+}
